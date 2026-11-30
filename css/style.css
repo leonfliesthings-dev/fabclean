@@ -80,7 +80,7 @@ h3 { font-size: clamp(2.4rem, 3.4vw, 3rem); }
 
 .skip {
   position: fixed; left: 1rem; top: -5rem; z-index: 30;
-  background: var(--ink); color: #fff; padding: .7rem 1rem; border-radius: 10px;
+  background: var(--ink); color: #fff; padding: .7rem 1rem; border-radius: 14px;
   transition: top .3s var(--ease);
 }
 .skip:focus { top: 1rem; }
@@ -273,7 +273,7 @@ h3 { font-size: clamp(2.4rem, 3.4vw, 3rem); }
 .house__cap {
   justify-self: center; text-align: center;
   font-size: clamp(1.4rem, 2vw, 1.85rem); line-height: 1.15; text-wrap: balance;
-  color: var(--ink); background: #fff; padding: .6rem 1.4rem .7rem; border-radius: 1.6rem;
+  color: var(--ink); background: #fff; padding: .6rem 1.4rem .7rem; border-radius: 18px;
   border: 3px solid var(--ink);
   max-width: 100%;
 }
@@ -434,6 +434,6 @@ legend, .field label {
   .house { position: static; height: auto; padding: 1.25rem 1.25rem 1.5rem; gap: .75rem; }
   .house__svg { height: auto; max-height: none; aspect-ratio: 620 / 520; }
   .fields { grid-template-columns: 1fr; }
-  .bookmark { font-size: 1.3rem; padding: 1.4rem .7rem 1.6rem; right: .9rem; }
+  .bookmark { font-size: 1.25rem; padding: 1.4rem .7rem 1.6rem; right: .9rem; }
   .ribbon { font-size: 1.6rem; }
 }
