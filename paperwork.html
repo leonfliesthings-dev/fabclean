@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotes and receipts | FABclean</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#9C57A4">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/paperwork.css">
+</head>
+<body class="pw">
+
+<header class="pw__bar">
+  <a class="pw__home" href="./"><img src="assets/logo.svg" alt="FABclean" width="44" height="45"></a>
+  <h1>Quotes and receipts</h1>
+  <button class="ribbon" type="button" data-print>Save as PDF</button>
+</header>
+
+<main class="pw__main">
+  <form class="pw__editor" data-editor autocomplete="off" onsubmit="return false">
+
+    <fieldset class="chips">
+      <legend>What are you making?</legend>
+      <label><input type="radio" name="type" value="quote" checked><span>Quote</span></label>
+      <label><input type="radio" name="type" value="receipt"><span>Receipt</span></label>
+    </fieldset>
+
+    <details class="pw__group" data-biz-details>
+      <summary>Your business details <span class="opt">saved on this device only</span></summary>
+      <div class="fields">
+        <div class="field field--wide"><label for="b-name">Business name</label><input id="b-name" data-bind="biz.name"></div>
+        <div class="field"><label for="b-abn">ABN</label><input id="b-abn" data-bind="biz.abn" inputmode="numeric"></div>
+        <div class="field"><label for="b-phone">Phone</label><input id="b-phone" data-bind="biz.phone" type="tel"></div>
+        <div class="field field--wide"><label for="b-email">Email</label><input id="b-email" data-bind="biz.email" type="email"></div>
+        <div class="field field--wide"><label for="b-acct">Account name <span class="opt">for bank transfers</span></label><input id="b-acct" data-bind="biz.acctName"></div>
+        <div class="field"><label for="b-bsb">BSB</label><input id="b-bsb" data-bind="biz.bsb" inputmode="numeric"></div>
+        <div class="field"><label for="b-num">Account number</label><input id="b-num" data-bind="biz.acct" inputmode="numeric"></div>
+        <div class="field field--wide"><label for="b-payid">PayID <span class="opt">optional</span></label><input id="b-payid" data-bind="biz.payid"></div>
+      </div>
+      <label class="pw__check"><input type="checkbox" data-bind="biz.gst"><span>I'm registered for GST <span class="opt">leave this off if you're not</span></span></label>
+    </details>
+
+    <fieldset class="pw__group">
+      <legend>This one</legend>
+      <div class="fields">
+        <div class="field"><label for="d-no">Number</label><input id="d-no" data-bind="doc.number"></div>
+        <div class="field"><label for="d-date">Date</label><input id="d-date" data-bind="doc.date" type="date"></div>
+        <div class="field" data-only="quote"><label for="d-until">Valid until</label><input id="d-until" data-bind="doc.until" type="date"></div>
+        <div class="field" data-only="receipt"><label for="d-paid">Paid on</label><input id="d-paid" data-bind="doc.paidOn" type="date"></div>
+        <div class="field" data-only="receipt"><label for="d-method">Paid by</label>
+          <select id="d-method" data-bind="doc.method"><option>Bank transfer</option><option>Cash</option><option>Card</option><option>PayID</option><option>Other</option></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="pw__group">
+      <legend>Customer</legend>
+      <div class="fields">
+        <div class="field field--wide"><label for="c-name">Name</label><input id="c-name" data-bind="doc.client.name"></div>
+        <div class="field field--wide"><label for="c-addr">Address of the home</label><input id="c-addr" data-bind="doc.client.address"></div>
+        <div class="field field--wide"><label for="c-contact">Email or phone <span class="opt">optional</span></label><input id="c-contact" data-bind="doc.client.contact"></div>
+        <div class="field field--wide"><label for="c-home">The home <span class="opt">e.g. 3 bedrooms, 1 bathroom, 1 living room, one level</span></label><input id="c-home" data-bind="doc.client.home"></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="pw__group">
+      <legend>The job</legend>
+      <p class="pw__hint">Tap a clean to add it, then put in your price.</p>
+      <div class="pw__presets" data-presets>
+        <button type="button" data-preset="basic">+ Basic</button>
+        <button type="button" data-preset="standard">+ Standard</button>
+        <button type="button" data-preset="premium">+ Premium</button>
+        <button type="button" data-preset="exit">+ Exit clean</button>
+        <button type="button" data-preset="blank">+ Something else</button>
+      </div>
+      <div class="pw__items" data-items></div>
+      <p class="pw__total">Total <strong data-total>$0.00</strong></p>
+    </fieldset>
+
+    <fieldset class="pw__group">
+      <legend>Notes <span class="opt">optional</span></legend>
+      <div class="field"><label class="visually-hidden" for="d-notes">Notes</label><textarea id="d-notes" rows="3" data-bind="doc.notes" placeholder="e.g. Fortnightly on Tuesdays, starting 8 December."></textarea></div>
+    </fieldset>
+
+    <div class="pw__actions">
+      <button class="ribbon" type="button" data-print>Save as PDF</button>
+      <button class="pw__btn" type="button" data-new>Start a new one</button>
+      <button class="pw__btn" type="button" data-convert data-only="quote">Turn this quote into a receipt</button>
+    </div>
+    <p class="fine">"Save as PDF" opens the print window. Choose <strong>Save as PDF</strong> as the printer (on an iPhone: tap the share arrow in the print preview, then Save to Files). Nothing you type here leaves this device.</p>
+  </form>
+
+  <section class="pw__preview" aria-label="Preview">
+    <div class="pw__scale" data-scale>
+      <article class="sheet" data-sheet>
+        <header class="sheet__head">
+          <img class="sheet__logo" src="assets/logo.svg" alt="FABclean">
+          <div class="sheet__title">
+            <p class="sheet__kind" data-out="kind">Quote</p>
+            <dl class="sheet__meta" data-out="meta"></dl>
+          </div>
+        </header>
+
+        <section class="sheet__parties">
+          <div><h2>From</h2><div data-out="from"></div></div>
+          <div><h2>For</h2><div data-out="for"></div></div>
+        </section>
+
+        <table class="sheet__table">
+          <thead><tr><th scope="col">What</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Price</th><th scope="col" class="num">Amount</th></tr></thead>
+          <tbody data-out="rows"></tbody>
+        </table>
+
+        <div class="sheet__sum">
+          <div class="sheet__notes" data-out="notes"></div>
+          <dl class="sheet__totals" data-out="totals"></dl>
+        </div>
+
+        <section class="sheet__pay" data-out="pay"></section>
+
+        <footer class="sheet__foot">
+          <img src="assets/bear-wave.svg" alt="" width="88" height="100">
+          <div>
+            <p class="sheet__thanks" data-out="thanks">Thank you</p>
+            <p data-out="small"></p>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script src="js/paperwork.js" defer></script>
+</body>
+</html>

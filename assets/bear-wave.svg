@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 500" role="img" aria-label="The Bear waving">
+  <g stroke="#2A1B45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 300C80 280 56 250 50 214" fill="none" stroke-width="62"/><path d="M112 300C80 280 56 250 50 214" fill="none" stroke="#fff" stroke-width="50"/>
+    <ellipse cx="150" cy="462" rx="52" ry="26" fill="#fff"/><ellipse cx="262" cy="462" rx="52" ry="26" fill="#fff"/>
+    <path d="M206 222c78 0 124 60 124 132 0 70-50 112-124 112S82 424 82 354c0-72 46-132 124-132z" fill="#fff"/>
+    <path d="M150 262c20 10 92 10 112 0l8 46c26 6 40 30 40 62 0 50-40 80-104 80s-104-30-104-80c0-32 14-56 40-62z" fill="#9C57A4"/>
+    <path d="M168 356h76v44c0 14-12 22-38 22s-38-8-38-22z" fill="#B57DBC"/>
+    <circle cx="206" cy="328" r="7" fill="#fff" stroke="none"/>
+    <path d="M300 300c22 14 34 40 30 70" fill="none" stroke-width="60"/><path d="M300 300c22 14 34 40 30 70" fill="none" stroke="#fff" stroke-width="48"/>
+    <circle cx="96" cy="72" r="36" fill="#fff"/><circle cx="316" cy="72" r="36" fill="#fff"/>
+    <circle cx="94" cy="70" r="15" fill="#E7C9EA" stroke="none"/><circle cx="318" cy="70" r="15" fill="#E7C9EA" stroke="none"/>
+    <path d="M206 52c82 0 136 46 136 108 0 60-54 100-136 100S70 220 70 160c0-62 54-108 136-108z" fill="#fff"/>
+    <ellipse cx="122" cy="186" rx="20" ry="13" fill="#F6BFDC" stroke="none"/><ellipse cx="290" cy="186" rx="20" ry="13" fill="#F6BFDC" stroke="none"/>
+    <circle cx="154" cy="152" r="10" fill="#2A1B45" stroke="none"/><circle cx="258" cy="152" r="10" fill="#2A1B45" stroke="none"/>
+    <circle cx="151" cy="148" r="3.2" fill="#fff" stroke="none"/><circle cx="255" cy="148" r="3.2" fill="#fff" stroke="none"/>
+    <path d="M188 172c8-7 28-7 36 0 2 12-8 20-18 20s-20-8-18-20z" fill="#2A1B45" stroke="none"/>
+    <path d="M206 192v10m0 0c-6 12-22 12-26 2m26-2c6 12 22 12 26 2" fill="none" stroke-width="5"/>
+  </g>
+</svg>

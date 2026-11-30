@@ -9,10 +9,14 @@
   /* ----- bookmark tucks away once the quote page is open ----- */
   var bookmark = document.querySelector('[data-bookmark]');
   var quote = document.getElementById('quote');
+  var coverCta = document.querySelector('.cover .ribbon');
   if (bookmark && quote && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      bookmark.classList.toggle('is-away', entries[0].isIntersecting);
-    }, { threshold: 0.12 }).observe(quote);
+    var hide = { cover: true, quote: false };
+    var sync = function () { bookmark.classList.toggle('is-away', hide.cover || hide.quote); };
+    new IntersectionObserver(function (e) { hide.quote = e[0].isIntersecting; sync(); }, { threshold: 0.08 }).observe(quote);
+    if (coverCta) new IntersectionObserver(function (e) { hide.cover = e[0].isIntersecting; sync(); }).observe(coverCta);
+    else hide.cover = false;
+    sync();
   }
 
   /* ----- the house ----- */
@@ -110,6 +114,8 @@
       '</g></g>';
 
     body.innerHTML = out;
+    var bear = document.querySelector('[data-house-bear]');
+    if (bear && prev) { bear.classList.remove('h-hop'); void bear.getBoundingClientRect(); bear.classList.add('h-hop'); }
     if (cap) {
       cap.textContent = plural(s.beds, 'bedroom', 'bedrooms') + ', ' + plural(s.baths, 'bathroom', 'bathrooms') + ', ' +
         plural(s.living, 'living room', 'living rooms') + ', ' + (s.up ? 'two levels' : 'one level');

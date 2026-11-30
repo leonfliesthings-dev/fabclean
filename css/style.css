@@ -60,15 +60,21 @@ h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 
-h2, h3, .theend {
+/* the display voice: tall hand capitals at the logo's marker weight */
+h2, h3, .theend, .wordmark__sub, .ribbon, .bookmark, .sign, .house__cap, .thanks h1 {
   font-family: var(--display);
   font-weight: 700;
-  line-height: .95;
-  letter-spacing: .015em;
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  -webkit-text-stroke: .04em currentColor;
+  paint-order: stroke fill;
+}
+h2, h3, .theend {
+  line-height: 1;
   text-wrap: balance;
 }
-h2 { font-size: clamp(3.25rem, 6.2vw, 5.75rem); }
-h3 { font-size: clamp(2.5rem, 3.6vw, 3.25rem); }
+h2 { font-size: clamp(3rem, 5.6vw, 5.25rem); }
+h3 { font-size: clamp(2.4rem, 3.4vw, 3rem); }
 
 .big { font-size: clamp(1.25rem, 1.55vw, 1.45rem); line-height: 1.5; text-wrap: pretty; }
 
@@ -90,13 +96,12 @@ h3 { font-size: clamp(2.5rem, 3.6vw, 3.25rem); }
 .spread::after {
   content: "";
   position: absolute; top: 0; bottom: 0; left: 50%;
-  width: 110px; translate: -50% 0;
-  background: linear-gradient(90deg, transparent, rgb(42 27 69 / .10) 38%, rgb(42 27 69 / .26) 50%, rgb(42 27 69 / .08) 60%, transparent);
-  mix-blend-mode: multiply;
+  width: 0; translate: -50% 0;
+  border-left: 4px dashed rgb(42 27 69 / .34);
   pointer-events: none;
   z-index: 3;
 }
-.spread--night::after { background: linear-gradient(90deg, transparent, rgb(0 0 0 / .22) 40%, rgb(0 0 0 / .42) 50%, rgb(0 0 0 / .16) 60%, transparent); mix-blend-mode: normal; }
+.spread--night::after { border-left-color: rgb(255 255 255 / .3); }
 
 .page { position: relative; min-width: 0; }
 .page--white { background: var(--page); }
@@ -117,6 +122,15 @@ h3 { font-size: clamp(2.5rem, 3.6vw, 3.25rem); }
 .page--art { overflow: hidden; min-height: 78svh; }
 .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+.tale {
+  position: absolute; z-index: 2; top: clamp(1.5rem, 4vw, 3.5rem); left: var(--pad); right: var(--pad);
+  max-width: 17em;
+  font-weight: 700; font-size: clamp(1.2rem, 1.75vw, 1.6rem); line-height: 1.3; text-wrap: balance;
+}
+.tale--flow, .page--titled .tale { position: static; }
+.page--titled .tale { max-width: 34rem; width: 100%; margin-inline: auto; color: var(--sun); }
+.tale--flow { justify-self: start; }
+
 .page--white h2 { color: var(--grape); }
 .page--night h2 { color: var(--sun); }
 
@@ -124,33 +138,34 @@ h3 { font-size: clamp(2.5rem, 3.6vw, 3.25rem); }
 
 .cover { min-height: 100svh; }
 .cover .page--art { min-height: 100svh; }
+.cover__title { padding-block: clamp(1.75rem, 6svh, 5rem); }
 .cover__title .page__inner { max-width: 31rem; }
+.cover__title .page__inner > * + * { margin-top: clamp(.75rem, 2.2svh, 1.25rem); }
 
 .wordmark { display: grid; justify-items: start; gap: .35rem; }
-.wordmark__svg { width: min(100%, clamp(13rem, 24vw, 20rem)); height: auto; overflow: visible; }
+.wordmark__svg { width: min(100%, clamp(11rem, 24vw, 20rem), 33svh); height: auto; overflow: visible; }
 .wordmark__sub {
-  font-family: var(--display); font-weight: 700;
-  font-size: clamp(1.5rem, 2vw, 1.9rem); letter-spacing: .06em; line-height: 1.1;
+  font-size: clamp(1.25rem, min(1.7vw, 3.4svh), 1.6rem); line-height: 1.1;
   color: var(--ink);
 }
 .storyline {
   font-weight: 700;
-  font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+  font-size: clamp(1.45rem, min(2.5vw, 4.3svh), 2.3rem);
   line-height: 1.22;
   text-wrap: balance;
-  margin-top: 1.75rem !important;
+  margin-top: clamp(1rem, 3svh, 1.75rem) !important;
 }
 .lede { max-width: 30rem; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem !important; }
+.cover .actions { margin-top: clamp(1.1rem, 3.4svh, 2rem) !important; }
 
 /* ---------- Ribbons (buttons) ---------- */
 
 .ribbon {
   --notch: 1.1rem;
   display: inline-block;
-  font-family: var(--display); font-weight: 700;
-  font-size: 2rem; line-height: 1; letter-spacing: .03em;
+  font-size: 1.75rem; line-height: 1;
   color: #fff; background: var(--grape);
   padding: .6rem calc(1.6rem + var(--notch)) .68rem 1.5rem;
   border: 0; border-radius: 6px 0 0 6px;
@@ -164,6 +179,7 @@ h3 { font-size: clamp(2.5rem, 3.6vw, 3.25rem); }
 .ribbon--sun:hover { background: #fff; }
 .ribbon[disabled] { background: #8d8399; cursor: progress; }
 .ribbon:focus-visible { outline: 0; box-shadow: none; background: var(--ink); color: #fff; }
+.ribbon--sun:active, .ribbon--sun:focus-visible { background: #fff; color: var(--grape-deep); }
 
 .textlink { font-weight: 700; color: var(--sky-deep); }
 .textlink:hover { color: var(--grape-deep); text-decoration-thickness: .16em; }
@@ -174,7 +190,7 @@ h3 { font-size: clamp(2.5rem, 3.6vw, 3.25rem); }
 .bookmark {
   position: fixed; z-index: 20; top: 0; right: clamp(1rem, 4vw, 3.5rem);
   background: var(--sun); color: var(--ink);
-  font-family: var(--display); font-weight: 700; font-size: 1.7rem; line-height: 1; letter-spacing: .04em;
+  font-size: 1.5rem; line-height: 1;
   text-decoration: none;
   padding: 1.6rem .9rem 1.9rem;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - .9rem), 0 100%);
@@ -189,8 +205,8 @@ h3 { font-size: clamp(2.5rem, 3.6vw, 3.25rem); }
 
 /* ---------- The cleans ---------- */
 
-.page--titled { align-content: center; gap: clamp(2rem, 5vw, 4rem); overflow: hidden; }
-.still { width: min(100%, 30rem); margin-inline: auto; }
+.page--titled { align-content: center; gap: clamp(1.5rem, 3vw, 2.5rem); overflow: hidden; }
+.still { width: min(100%, 31rem); margin-inline: auto; }
 
 .tiers { display: grid; gap: 2.25rem; }
 .tier { position: relative; padding-left: 0; }
@@ -247,17 +263,17 @@ h3 { font-size: clamp(2.5rem, 3.6vw, 3.25rem); }
 
 /* ---------- About ---------- */
 
-.sign { font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: 1; color: var(--grape); rotate: -3deg; transform-origin: left; margin-top: 1.75rem !important; }
+.sign { font-size: 2.6rem; line-height: 1; color: var(--grape); rotate: -3deg; transform-origin: left; margin-top: 1.75rem !important; }
 
 /* ---------- Quote form ---------- */
 
 .page--house { display: grid; min-height: 0; }
-.house { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto auto; align-content: center; gap: clamp(1.5rem, 4vh, 3rem); padding: clamp(1.5rem, 4vw, 3.5rem); padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+.house { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto auto auto; align-content: center; gap: clamp(1.5rem, 4vh, 3rem); padding: clamp(1.5rem, 4vw, 3.5rem); padding-bottom: clamp(1.5rem, 4vw, 3rem); }
 .house__svg { width: 100%; height: auto; max-height: 62svh; overflow: visible; }
 .house__cap {
   justify-self: center; text-align: center;
-  font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.1; letter-spacing: .03em;
-  color: var(--ink); background: #fff; padding: .55rem 1.25rem .65rem; border-radius: 999px;
+  font-size: clamp(1.4rem, 2vw, 1.85rem); line-height: 1.15; text-wrap: balance;
+  color: var(--ink); background: #fff; padding: .6rem 1.4rem .7rem; border-radius: 1.6rem;
   border: 3px solid var(--ink);
   max-width: 100%;
 }
@@ -277,16 +293,18 @@ legend, .field label {
 .stepper button {
   width: 2.75rem; height: 2.75rem; border-radius: 50%;
   border: 3px solid var(--ink); background: #fff; color: var(--ink);
-  font: 700 1.5rem/1 var(--body); cursor: pointer;
+  padding: 0; cursor: pointer;
   display: grid; place-items: center;
   transition: background-color .15s, scale .25s var(--ease);
 }
+.stepper button svg { width: 1.5rem; height: 1.5rem; }
 .stepper button:hover { background: var(--sun); }
 .stepper button:active { scale: .9; }
 .stepper button[disabled] { opacity: .35; cursor: default; background: #fff; }
 .stepper input {
   width: 3.2rem; border: 0; background: transparent; text-align: center;
   font-family: var(--display); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--ink);
+  -webkit-text-stroke: .04em currentColor;
   font-variant-numeric: tabular-nums;
   -moz-appearance: textfield; appearance: textfield;
   padding: 0;
@@ -327,6 +345,8 @@ legend, .field label {
 .h-pop { animation: h-pop .5s var(--ease) both; transform-box: fill-box; transform-origin: 50% 60%; }
 @keyframes h-pop { from { transform: scale(.2); opacity: 0; } }
 .h-rise { animation: h-rise .65s var(--ease) both; }
+.h-hop { animation: h-hop .55s var(--ease); }
+@keyframes h-hop { 35% { transform: translateY(-34px); } }
 @keyframes h-rise { from { transform: translateY(var(--from, 0px)); } }
 
 /* ---------- Back cover ---------- */
@@ -334,7 +354,7 @@ legend, .field label {
 .backcover { background: var(--grape); color: #fff; padding: clamp(4rem, 10vw, 8rem) var(--pad) 3rem; text-align: center; position: relative; }
 .backcover__inner { max-width: 40rem; margin-inline: auto; }
 .backcover__inner > * + * { margin-top: 1.25rem; }
-.theend { font-size: clamp(4.5rem, 12vw, 6rem); color: var(--sun); }
+.theend { font-size: clamp(4rem, 11vw, 5.75rem); color: var(--sun); }
 .colophon { font-size: .95rem; margin-top: 2.5rem !important; }
 .backcover__paws { width: min(100%, 22rem); margin: 2.5rem auto 0; }
 
@@ -393,7 +413,15 @@ legend, .field label {
   .spread { grid-template-columns: 1fr; }
   .spread::after { display: none; }
   .cover { min-height: 0; }
-  .cover .page--art, .page--art { min-height: 0; aspect-ratio: 5 / 4; }
+  .cover .page--art, .page--art { min-height: 0; aspect-ratio: 1 / 1; }
+  .spread--night .page--art { order: -1; }
+  .tale { top: 1.25rem; left: 1.25rem; right: 1.25rem; font-size: 1.15rem; max-width: 15em; }
+  .page--titled .tale { font-size: 1.25rem; }
+  .jobs { gap: .9rem .6rem; }
+  .tier--basic .jobs { display: grid; grid-template-columns: repeat(3, max-content); }
+  .tier--premium .jobs { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .tier--premium .jobs li { min-width: 0; font-size: .8125rem; }
+  .tier--premium .jobs .ico { width: 3.5rem; height: 3.5rem; padding: .7rem; }
   .cover .page--art { aspect-ratio: 3 / 2; }
   .page--text, .page--titled { padding-block: 3rem 3.5rem; }
   .cover__title { padding-top: 2rem; }
@@ -406,6 +434,6 @@ legend, .field label {
   .house { position: static; height: auto; padding: 1.25rem 1.25rem 1.5rem; gap: .75rem; }
   .house__svg { height: auto; max-height: none; aspect-ratio: 620 / 520; }
   .fields { grid-template-columns: 1fr; }
-  .bookmark { font-size: 1.45rem; padding: 1.4rem .7rem 1.6rem; right: .9rem; }
-  .ribbon { font-size: 1.85rem; }
+  .bookmark { font-size: 1.3rem; padding: 1.4rem .7rem 1.6rem; right: .9rem; }
+  .ribbon { font-size: 1.6rem; }
 }
