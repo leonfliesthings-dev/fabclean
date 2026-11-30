@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 336" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 336" role="img" aria-labelledby="t">
   <title id="t">FABclean</title>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#9C57A4" stroke-width="9.6" transform="translate(22 12) scale(1.92)">
+    <g stroke="#9C57A4" stroke-width="9.2" transform="translate(22 12) scale(1.92)">
       <path d="M7 99 8 5M8 6l31-3M8 49l25-2"/>
       <path d="M52 100 72 4l20 95M60 70l26-1"/>
       <path d="M108 99V5M108 5c33-5 38 39 2 43M110 48c41-2 40 52-2 51"/>
     </g>
-    <g stroke="#019DDC" stroke-width="10.5" transform="translate(44 226)">
+    <g stroke="#019DDC" stroke-width="13.5" transform="translate(50 226)">
       <path d="M38 17C29-2 4 3 4 50s26 50 36 33"/>
       <path d="M58 4 57 97l26-1"/>
       <path d="M126 4 99 5 98 97l29-1M99 50l22-1"/>
@@ -14,6 +14,6 @@
       <path d="M195 99 196 4l33 93 1-94"/>
     </g>
   </g>
-  <circle cx="17" cy="278" r="10" fill="#019DDC"/>
-  <circle cx="313" cy="278" r="10" fill="#019DDC"/>
+  <circle cx="17" cy="276" r="16" fill="#019DDC"/>
+  <circle cx="315" cy="276" r="16" fill="#019DDC"/>
 </svg>
