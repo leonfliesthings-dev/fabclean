@@ -7,7 +7,11 @@
     basic: 'Basic clean\nSweep, mop, vacuum, surfaces and dishes.',
     standard: 'Standard clean\nSweep, mop, vacuum, surfaces, dishes, laundry, toilet and bath.',
     premium: 'Premium clean\nEverything in Standard, plus two extra jobs each visit: ',
-    exit: 'Exit clean\nThe whole home, top to bottom. Carpet steam cleaning is not included.',
+    exit: 'Exit clean\nThe whole home, top to bottom, ready for the final inspection:\n' +
+      '• Kitchen, including the oven, stovetop and rangehood\n• Cupboards and benchtops wiped down\n' +
+      '• Bathrooms, toilets, showers and mirrors\n• Laundry and built-in wardrobes\n' +
+      '• Skirting boards, light switches and window sills\n• Cobwebs and exhaust fans\n' +
+      '• Every floor vacuumed and mopped\nCarpet steam cleaning is not included.',
     blank: ''
   };
 
@@ -64,14 +68,16 @@
     if (!state.doc.items.length) { itemsEl.innerHTML = '<p class="pw__empty">Nothing added yet.</p>'; return; }
     itemsEl.innerHTML = state.doc.items.map(function (it, i) {
       return '<div class="pw__item" data-i="' + i + '">' +
-        '<div class="desc"><label for="i-d' + i + '">What</label><textarea id="i-d' + i + '" data-f="desc" rows="2">' + esc(it.desc) + '</textarea></div>' +
+        '<div class="desc"><label for="i-d' + i + '">What</label><textarea id="i-d' + i + '" data-f="desc" rows="' + Math.max(2, String(it.desc || '').split('\n').length) + '">' + esc(it.desc) + '</textarea></div>' +
         '<div class="spacer" data-line>' + money.format(num(it.qty) * num(it.price)) + '</div>' +
         '<div><label for="i-q' + i + '">Qty</label><input id="i-q' + i + '" data-f="qty" inputmode="decimal" value="' + esc(it.qty) + '"></div>' +
         '<div><label for="i-p' + i + '">Price $</label><input id="i-p' + i + '" data-f="price" inputmode="decimal" value="' + esc(it.price) + '" placeholder="0.00"></div>' +
         '<button type="button" class="pw__del" data-del aria-label="Remove this line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>' +
         '</div>';
     }).join('');
+    itemsEl.querySelectorAll('textarea').forEach(grow);
   }
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }
 
   /* ----- sheet ----- */
   function lines(arr) { return arr.filter(Boolean).map(function (l) { return '<p>' + l + '</p>'; }).join(''); }
@@ -86,7 +92,7 @@
     out.rows.innerHTML = d.items.length ? d.items.map(function (it) {
       var parts = String(it.desc || '').split('\n'), head = parts.shift();
       var q = num(it.qty), p = num(it.price);
-      return '<tr><td><span class="item-title">' + esc(head) + '</span>' + (parts.length ? '\n' + esc(parts.join('\n')) : '') + '</td>' +
+      return '<tr><td><span class="item-title">' + esc(head) + '</span>' + (parts.length ? '<span class="item-more">' + esc(parts.join('\n')) + '</span>' : '') + '</td>' +
         '<td class="num">' + (q || '') + '</td><td class="num">' + (p ? money.format(p) : '') + '</td><td class="num">' + (q * p ? money.format(q * p) : '') + '</td></tr>';
     }).join('') : '<tr><td colspan="4">&nbsp;</td></tr>';
     out.totals.innerHTML = (b.gst ? '<dt>Subtotal</dt><dd>' + money.format(t / 1.1) + '</dd><dt>GST</dt><dd>' + money.format(t - t / 1.1) + '</dd>' : '') +
@@ -116,6 +122,8 @@
   /* ----- fit the sheet to the preview column ----- */
   var scaleEl = document.querySelector('[data-scale]'), sheet = document.querySelector('[data-sheet]');
   function fit() {
+    sheet.classList.remove('is-tight');
+    if (sheet.offsetHeight > parseFloat(getComputedStyle(sheet).minHeight) + 1) sheet.classList.add('is-tight');
     scaleEl.style.transform = ''; scaleEl.style.height = ''; scaleEl.style.width = '';
     var avail = scaleEl.parentNode.clientWidth, w = sheet.offsetWidth, s = Math.min(1, avail / w);
     scaleEl.style.width = w + 'px';
@@ -134,6 +142,7 @@
     if (row && el.dataset.f) {
       var it = state.doc.items[+row.dataset.i];
       it[el.dataset.f] = el.value;
+      if (el.tagName === 'TEXTAREA') grow(el);
       row.querySelector('[data-line]').textContent = money.format(num(it.qty) * num(it.price));
       render(); fit();
     }

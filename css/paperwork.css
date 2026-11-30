@@ -98,6 +98,7 @@
 .sheet__table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 5mm; }
 .sheet__table td:first-child { white-space: pre-line; padding-right: 4mm; }
 .sheet__table .item-title { font-weight: 700; }
+.sheet__table .item-more { display: block; font-size: 10pt; line-height: 1.4; }
 .sheet__sum { display: grid; grid-template-columns: 1fr 70mm; gap: 10mm; align-items: start; }
 .sheet__notes { white-space: pre-line; }
 .sheet__totals { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 1.5mm 6mm; }
@@ -115,6 +116,12 @@
 .sheet__foot { margin-top: auto; display: flex; align-items: flex-end; gap: 6mm; border-top: .3mm dashed #b9aec9; padding-top: 5mm; }
 .sheet__foot img { width: 22mm; height: auto; }
 .sheet__foot p { margin: 0; font-size: 9pt; color: #5d5270; }
+/* a long job: same page, closer together */
+.sheet.is-tight { gap: 5mm; padding: 11mm 16mm 9mm; }
+.sheet.is-tight .sheet__parties { padding-block: 4mm; }
+.sheet.is-tight .sheet__pay { padding-block: 4mm; }
+.sheet.is-tight .sheet__foot { padding-top: 4mm; }
+.sheet.is-tight .sheet__foot img { width: 16mm; }
 .sheet__thanks { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; -webkit-text-stroke: .04em currentColor; font-size: 22pt !important; line-height: 1.1; color: var(--grape) !important; }
 
 @media (max-width: 62rem) {
@@ -131,4 +138,5 @@
   .pw__preview { position: static; }
   .pw__scale { transform: none !important; width: auto !important; height: auto !important; }
   .sheet { box-shadow: none; width: 210mm; min-height: 297mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet__table tr, .sheet__sum, .sheet__pay, .sheet__foot { break-inside: avoid; }
 }
