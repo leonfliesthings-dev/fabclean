@@ -5,7 +5,7 @@
   var money = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' });
   var PRESETS = {
     basic: 'Basic clean\nSweep, mop, vacuum, surfaces and dishes.',
-    standard: 'Standard clean\nSweep, mop, vacuum, surfaces, dishes, laundry, toilet and bath.',
+    standard: 'Standard clean\nSweep, mop, vacuum, surfaces, dishes, toilet, bath and making up the bedrooms.',
     premium: 'Premium clean\nEverything in Standard, plus two extra jobs each visit: ',
     exit: 'Exit clean\nThe whole home, top to bottom, ready for the final inspection:\n' +
       '• Kitchen, including the oven, stovetop and rangehood\n• Cupboards and benchtops wiped down\n' +

@@ -418,10 +418,7 @@ legend, .field label {
   .tale { top: 1.25rem; left: 1.25rem; right: 1.25rem; font-size: 1.15rem; max-width: 15em; }
   .page--titled .tale { font-size: 1.25rem; }
   .jobs { gap: .9rem .6rem; }
-  .tier--basic .jobs { display: grid; grid-template-columns: repeat(3, max-content); }
-  .tier--premium .jobs { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .tier--premium .jobs li { min-width: 0; font-size: .8125rem; }
-  .tier--premium .jobs .ico { width: 3.5rem; height: 3.5rem; padding: .7rem; }
+  .tier--basic .jobs, .tier--premium .jobs { display: grid; grid-template-columns: repeat(3, max-content); }
   .cover .page--art { aspect-ratio: 3 / 2; }
   .page--text, .page--titled { padding-block: 3rem 3.5rem; }
   .cover__title { padding-top: 2rem; }
