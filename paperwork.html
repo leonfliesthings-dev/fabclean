@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quotes and receipts | FABclean</title>
+<title>Quotes and invoices | FABclean</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#9C57A4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 
 <header class="pw__bar">
   <a class="pw__home" href="./"><img src="assets/logo.svg" alt="FABclean" width="44" height="45"></a>
-  <h1>Quotes and receipts</h1>
+  <h1>Quotes and invoices</h1>
   <button class="ribbon" type="button" data-print>Save as PDF</button>
 </header>
 
@@ -24,6 +24,7 @@
     <fieldset class="chips">
       <legend>What are you making?</legend>
       <label><input type="radio" name="type" value="quote" checked><span>Quote</span></label>
+      <label><input type="radio" name="type" value="invoice"><span>Invoice</span></label>
       <label><input type="radio" name="type" value="receipt"><span>Receipt</span></label>
     </fieldset>
 
@@ -48,6 +49,7 @@
         <div class="field"><label for="d-no">Number</label><input id="d-no" data-bind="doc.number"></div>
         <div class="field"><label for="d-date">Date</label><input id="d-date" data-bind="doc.date" type="date"></div>
         <div class="field" data-only="quote"><label for="d-until">Valid until</label><input id="d-until" data-bind="doc.until" type="date"></div>
+        <div class="field" data-only="invoice"><label for="d-due">Pay by <span class="opt">optional</span></label><input id="d-due" data-bind="doc.due" type="date"></div>
         <div class="field" data-only="receipt"><label for="d-paid">Paid on</label><input id="d-paid" data-bind="doc.paidOn" type="date"></div>
         <div class="field" data-only="receipt"><label for="d-method">Paid by</label>
           <select id="d-method" data-bind="doc.method"><option>Bank transfer</option><option>Cash</option><option>Card</option><option>PayID</option><option>Other</option></select></div>
@@ -67,6 +69,7 @@
     <fieldset class="pw__group">
       <legend>The job</legend>
       <p class="pw__hint">Tap a clean to add it, then put in your price.</p>
+      <p class="pw__hint" data-only="invoice">On an invoice, every line that starts with a dot becomes a checklist row: ticked for you, with an empty box for the customer. Delete a line to leave that job off.</p>
       <div class="pw__presets" data-presets>
         <button type="button" data-preset="basic">+ Basic</button>
         <button type="button" data-preset="standard">+ Standard</button>
@@ -86,7 +89,8 @@
     <div class="pw__actions">
       <button class="ribbon" type="button" data-print>Save as PDF</button>
       <button class="pw__btn" type="button" data-new>Start a new one</button>
-      <button class="pw__btn" type="button" data-convert data-only="quote">Turn this quote into a receipt</button>
+      <button class="pw__btn" type="button" data-convert="invoice" data-only="quote">Turn this quote into an invoice</button>
+      <button class="pw__btn" type="button" data-convert="receipt" data-only="invoice">Paid: turn this invoice into a receipt</button>
     </div>
     <p class="fine">"Save as PDF" opens the print window. Choose <strong>Save as PDF</strong> as the printer (on an iPhone: tap the share arrow in the print preview, then Save to Files). Nothing you type here leaves this device.</p>
   </form>
@@ -117,7 +121,10 @@
           <dl class="sheet__totals" data-out="totals"></dl>
         </div>
 
-        <section class="sheet__pay" data-out="pay"></section>
+        <div class="sheet__close">
+          <section class="sheet__accept" data-out="accept"></section>
+          <section class="sheet__pay" data-out="pay"></section>
+        </div>
 
         <footer class="sheet__foot">
           <img src="assets/bear-wave.svg" alt="" width="88" height="100">
@@ -125,6 +132,7 @@
             <p class="sheet__thanks" data-out="thanks">Thank you</p>
             <p data-out="small"></p>
           </div>
+          <p class="sheet__web">fabcleanballarat.com</p>
         </footer>
       </article>
     </div>
